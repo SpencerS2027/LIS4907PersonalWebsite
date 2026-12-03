@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Spencer Sanford — Personal Website</title>
+  <title>Spencer Sanford — Portfolio & Creative Work</title>
   <style>
     /* Reset & Base */
     *, *::before, *::after {
@@ -71,40 +71,353 @@
       flex: 1;
     }
 
-    /* Homepage Styles */
+    /* Homepage Hero Banner */
     .hero-banner {
       background-color: #f2f2f2;
-      padding: 40px 24px;
+      padding: 44px 24px;
       text-align: center;
       border-bottom: 1px solid #e0e0e0;
     }
 
+    .hero-inner {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
     .hero-banner h1 {
-      max-width: 900px;
-      margin: 0 auto;
-      font-size: 1.35rem;
-      font-weight: normal;
+      font-size: 1.75rem;
+      font-weight: bold;
       color: #111111;
-      line-height: 1.4;
+      line-height: 1.3;
+      margin-bottom: 10px;
     }
 
-    .home-container {
+    .hero-banner p {
+      font-size: 1rem;
+      color: #444444;
+      line-height: 1.6;
+    }
+
+    /* Shared Homepage Section Wrapper */
+    .home-section {
       max-width: 900px;
       margin: 0 auto;
-      padding: 50px 24px 20px;
-      display: flex;
-      gap: 40px;
-      align-items: flex-start;
+      padding: 40px 24px;
     }
 
-    .text-column {
-      flex: 1;
+    .home-section + .home-section {
+      border-top: 1px solid #e0e0e0;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .section-eyebrow {
+      font-size: 0.75rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #555555;
+      margin-bottom: 4px;
+    }
+
+    .section-header h2 {
+      font-size: 1.25rem;
+      color: #111111;
+      font-weight: bold;
+    }
+
+    .section-hint {
+      font-size: 0.85rem;
+      color: #555555;
+    }
+
+    /* Buttons */
+    .btn-primary, .btn-secondary {
+      display: inline-block;
+      padding: 10px 18px;
+      font-size: 0.88rem;
+      font-family: Arial, sans-serif;
+      font-weight: bold;
+      text-decoration: none;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+    }
+
+    .btn-primary {
+      background-color: #1a1a1a;
+      color: #ffffff;
+      border: 1px solid #1a1a1a;
+    }
+
+    .btn-primary:hover, .btn-primary:focus {
+      background-color: #333333;
+      border-color: #333333;
+    }
+
+    .btn-secondary {
+      background-color: #ffffff;
+      color: #111111;
+      border: 1px solid #bbbbbb;
+    }
+
+    .btn-secondary:hover, .btn-secondary:focus {
+      background-color: #f2f2f2;
+      border-color: #111111;
+    }
+
+    /* Section 1: Featured Watercolor Duo */
+    .duo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .duo-card {
+      border: 1px solid #cccccc;
+      background-color: #fafafa;
+      padding: 8px;
+      cursor: pointer;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .duo-card:hover, .duo-card:focus {
+      border-color: #1a1a1a;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      outline: none;
+    }
+
+    .duo-card img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+    }
+
+    .duo-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 4px 4px;
+      font-size: 0.85rem;
+      color: #333333;
+    }
+
+    .duo-caption span.action-hint {
+      font-size: 0.78rem;
+      color: #15803d;
+      font-weight: bold;
+    }
+
+    /* Section 2: Three-Part Art Series */
+    .series-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .series-card {
+      border: 1px solid #cccccc;
+      background-color: #fafafa;
+      padding: 8px;
       display: flex;
       flex-direction: column;
     }
 
+    .series-card img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      display: block;
+    }
+
+    .series-card-body {
+      padding: 12px 4px 4px;
+    }
+
+    .series-part {
+      font-size: 0.72rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #666666;
+      margin-bottom: 2px;
+    }
+
+    .series-card-body h3 {
+      font-size: 0.98rem;
+      color: #111111;
+      margin-bottom: 4px;
+    }
+
+    .series-card-body p {
+      font-size: 0.85rem;
+      color: #444444;
+      line-height: 1.5;
+    }
+
+    /* Section 3: GitHub Unity Showcase Card */
+    .feature-card {
+      background-color: #fafafa;
+      border: 1px solid #cccccc;
+      border-left: 4px solid #1a1a1a;
+      padding: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .feature-card-content {
+      flex: 1;
+    }
+
+    .feature-card-content h3 {
+      font-size: 1.15rem;
+      color: #111111;
+      margin-bottom: 6px;
+    }
+
+    .feature-card-content p {
+      font-size: 0.92rem;
+      color: #444444;
+      line-height: 1.6;
+    }
+
+    .feature-card-action {
+      flex-shrink: 0;
+    }
+
+    /* Section 4: Twitch Coming Soon Bar */
+    .coming-soon-bar {
+      background-color: #f2f2f2;
+      border: 1px solid #d4d4d4;
+      padding: 22px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      margin-bottom: 20px;
+    }
+
+    .coming-soon-content {
+      flex: 1;
+    }
+
+    .status-pill {
+      display: inline-block;
+      background-color: #1a1a1a;
+      color: #ffffff;
+      font-size: 0.7rem;
+      font-weight: bold;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 3px;
+      margin-bottom: 8px;
+    }
+
+    .coming-soon-content h3 {
+      font-size: 1.05rem;
+      color: #111111;
+      margin-bottom: 4px;
+    }
+
+    .coming-soon-content p {
+      font-size: 0.9rem;
+      color: #444444;
+      line-height: 1.6;
+    }
+
+    .coming-soon-badge {
+      flex-shrink: 0;
+      padding: 9px 14px;
+      font-size: 0.82rem;
+      font-weight: bold;
+      color: #555555;
+      background-color: #e6e6e6;
+      border: 1px solid #cccccc;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    /* Modal Window for Watercolor Creative Philosophy */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.65);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-window {
+      background-color: #ffffff;
+      border: 1px solid #cccccc;
+      border-radius: 6px;
+      max-width: 620px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 28px;
+      position: relative;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      border-bottom: 1px solid #e0e0e0;
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+    }
+
+    .modal-top h2 {
+      font-size: 1.25rem;
+      color: #111111;
+    }
+
+    .modal-lead {
+      font-size: 0.92rem;
+      font-style: italic;
+      color: #555555;
+      margin-bottom: 20px;
+    }
+
+    .modal-close {
+      background: none;
+      border: 1px solid #cccccc;
+      border-radius: 4px;
+      font-size: 1.2rem;
+      line-height: 1;
+      padding: 4px 10px;
+      cursor: pointer;
+      color: #333333;
+    }
+
+    .modal-close:hover {
+      background-color: #1a1a1a;
+      color: #ffffff;
+      border-color: #1a1a1a;
+    }
+
     .text-block {
-      margin-bottom: 60px;
+      margin-bottom: 20px;
     }
 
     .text-block:last-child {
@@ -112,9 +425,9 @@
     }
 
     .text-block h6 {
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       margin-top: 0;
-      margin-bottom: 8px;
+      margin-bottom: 4px;
       text-transform: uppercase;
       letter-spacing: 0.5px;
       color: #111111;
@@ -122,59 +435,28 @@
     }
 
     .text-block p {
-      font-size: 0.95rem;
+      font-size: 0.93rem;
       color: #444444;
+      line-height: 1.65;
+    }
+
+    /* Artist's Statement View Styles */
+    .statement-card {
+      background-color: #fafafa;
+      border: 1px solid #cccccc;
+      border-left: 4px solid #1a1a1a;
+      padding: 28px;
+      margin-top: 20px;
+      font-size: 0.98rem;
       line-height: 1.8;
+      color: #222222;
     }
 
-    .gallery-column {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
+    .back-link-row {
+      margin-bottom: 20px;
     }
 
-    .image-frame {
-      width: 100%;
-      border: 1px solid #cccccc;
-      background-color: #fafafa;
-      padding: 4px;
-      box-sizing: border-box;
-    }
-
-    .image-frame img {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-
-    /* Video Section Styles */
-    .video-section {
-      max-width: 900px;
-      margin: 20px auto 60px;
-      padding: 40px 24px 0;
-      border-top: 2px solid #dddddd;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .video-wrapper {
-      width: 100%;
-      max-width: 800px;
-      background-color: #fafafa;
-      border: 1px solid #cccccc;
-      padding: 8px;
-      box-sizing: border-box;
-    }
-
-    .video-wrapper video {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-
-    /* Experiences Styles */
+    /* Experiences & Portfolio Styles (Unchanged) */
     .exp-container {
       max-width: 900px;
       margin: 0 auto;
@@ -246,6 +528,15 @@
       margin-bottom: 12px;
     }
 
+    .video-wrapper {
+      width: 100%;
+      max-width: 800px;
+      background-color: #fafafa;
+      border: 1px solid #cccccc;
+      padding: 8px;
+      box-sizing: border-box;
+    }
+
     /* Footer */
     footer {
       background-color: #1a1a1a;
@@ -258,12 +549,19 @@
 
     /* Mobile Responsive */
     @media (max-width: 700px) {
-      .home-container {
-        flex-direction: column;
-        padding: 24px 16px 20px;
+      .duo-grid,
+      .series-grid {
+        grid-template-columns: 1fr;
       }
-      .text-block {
-        margin-bottom: 36px;
+
+      .feature-card,
+      .coming-soon-bar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .home-section {
+        padding: 28px 16px;
       }
     }
   </style>
@@ -282,56 +580,178 @@
   <!-- VIEW 1: HOMEPAGE -->
   <div id="view-home" class="page-view" style="display: block;">
     <section class="hero-banner">
-      <h1>Explore the vibrance of my repertoire - a wellspring of a life lived intensely!</h1>
+      <div class="hero-inner">
+        <h1>Spencer Sanford</h1>
+        <p>Information Technology Student, Unity 3D Game Developer & Multi-Disciplinary Visual Artist bridging technical systems with visual storytelling.</p>
+      </div>
     </section>
 
-    <main class="home-container">
-      <div class="text-column">
-        <div class="text-block">
-          <h6>Multi-Disciplinary Fine Artist</h6>
-          <p>Stepping into multiple mediums, always experimenting to elevate the work.</p>
+    <main>
+      <!-- 1. Featured Watercolor Paintings (Click to open philosophy window) -->
+      <section class="home-section" aria-labelledby="featured-works-heading">
+        <div class="section-header">
+          <div>
+            <p class="section-eyebrow">Featured Works</p>
+            <h2 id="featured-works-heading">Selected Watercolor Paintings</h2>
+          </div>
+          <p class="section-hint">Click either painting to read the creative philosophy behind these works.</p>
         </div>
 
-        <div class="text-block">
-          <h6>Greatness-Inspired</h6>
-          <p>Taken by nature and the people who have pushed me so far.</p>
+        <div class="duo-grid">
+          <div class="duo-card" role="button" tabindex="0" onclick="openWatercolorModal()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openWatercolorModal();}">
+            <img src="tree.png" alt="Tree Painting Artwork" />
+            <div class="duo-caption">
+              <span><strong>Study I</strong> — Tree Painting</span>
+              <span class="action-hint">Read Notes →</span>
+            </div>
+          </div>
+
+          <div class="duo-card" role="button" tabindex="0" onclick="openWatercolorModal()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openWatercolorModal();}">
+            <img src="watercolors.png" alt="Watercolors Artwork" />
+            <div class="duo-caption">
+              <span><strong>Study II</strong> — Watercolor Composition</span>
+              <span class="action-hint">Read Notes →</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Three-Part Art Series Showcase -->
+      <section class="home-section" aria-labelledby="series-heading">
+        <div class="section-header">
+          <div>
+            <p class="section-eyebrow">Visual Series</p>
+            <h2 id="series-heading">Three-Part Art Series</h2>
+          </div>
+          <button type="button" class="btn-secondary" onclick="switchPage('statement')">Read Artist's Statement →</button>
         </div>
 
-        <div class="text-block">
-          <h6>Storyteller</h6>
-          <p>Primarily motivated by the realm of myth and religion.</p>
+        <div class="series-grid">
+          <article class="series-card">
+            <img src="meditate.jpeg" alt="Part I: Meditate" />
+            <div class="series-card-body">
+              <p class="series-part">Part I</p>
+              <h3>Meditate</h3>
+              <p>Opening piece in the three-part series exploring stillness, focus, and internal perspective.</p>
+            </div>
+          </article>
+
+          <article class="series-card">
+            <img src="bhavachakra.jpeg" alt="Part II: Bhavachakra" />
+            <div class="series-card-body">
+              <p class="series-part">Part II</p>
+              <h3>Bhavachakra</h3>
+              <p>Second piece examining cyclical existence, symbolism, and traditional mythic structure.</p>
+            </div>
+          </article>
+
+          <article class="series-card">
+            <img src="journal.jpeg" alt="Part III: Journal" />
+            <div class="series-card-body">
+              <p class="series-part">Part III</p>
+              <h3>Journal</h3>
+              <p>Concluding piece grounding abstract reflection into documented daily practice.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 3. Unity Game Development GitHub Showcase -->
+      <section class="home-section" aria-labelledby="unity-heading">
+        <div class="section-header">
+          <div>
+            <p class="section-eyebrow">Software & Interactive Media</p>
+            <h2 id="unity-heading">Game Development</h2>
+          </div>
         </div>
 
-        <div class="text-block">
-          <h6>Helping all Sentient Beings</h6>
-          <p>Will you join me?</p>
+        <div class="feature-card">
+          <div class="feature-card-content">
+            <h3>Unity 3D Game Project (sss23b3Dgame)</h3>
+            <p>Explore the source code, scene architecture, and C# gameplay systems behind my 3D Unity development work on GitHub—combining technical problem-solving with interactive world-building.</p>
+          </div>
+          <div class="feature-card-action">
+            <a href="https://github.com/SpencerS2027/sss23b3Dgame" target="_blank" rel="noopener noreferrer" class="btn-primary">View on GitHub ↗</a>
+          </div>
         </div>
-      </div>
+      </section>
 
-      <div class="gallery-column">
-        <div class="image-frame">
-          <img src="tree.png" alt="Tree Painting Artwork" />
+      <!-- 4. Twitch Channel Coming Soon Bar -->
+      <section class="home-section" aria-labelledby="twitch-heading">
+        <div class="coming-soon-bar">
+          <div class="coming-soon-content">
+            <span class="status-pill">Next Project • Coming Soon</span>
+            <h3 id="twitch-heading">Live Development & Art Channel on Twitch</h3>
+            <p>My next project is launching a dedicated Twitch channel to stream live Unity 3D game development, real-time digital and traditional art sessions, and behind-the-scenes project breakdowns. The channel is currently in pre-launch setup—check back soon for the official link and stream schedule.</p>
+          </div>
+          <div class="coming-soon-badge" aria-label="Channel launching soon">
+            Channel Launching Soon
+          </div>
         </div>
-
-        <div class="image-frame">
-          <img src="watercolors.png" alt="Watercolors Artwork" />
-        </div>
-      </div>
+      </section>
     </main>
-
-<!-- NEW VIDEO SECTION -->
-<section class="video-section">
-  <div class="video-wrapper">
-    <iframe width="100%" height="450" src="https://www.youtube.com/embed/NgFzO_ASE_4" title="TLH CAPO" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
   </div>
-</section>
+
+  <!-- MODAL WINDOW: WATERCOLOR CREATIVE PHILOSOPHY -->
+  <div id="watercolor-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" onclick="if(event.target === this) closeWatercolorModal();">
+    <div class="modal-window">
+      <div class="modal-top">
+        <div>
+          <p class="section-eyebrow">Artist Reflections</p>
+          <h2 id="modal-title">Creative Philosophy Behind the Works</h2>
+        </div>
+        <button type="button" class="modal-close" aria-label="Close window" onclick="closeWatercolorModal()">×</button>
+      </div>
+
+      <p class="modal-lead">Explore the vibrance of my repertoire — a wellspring of a life lived intensely.</p>
+
+      <div class="text-block">
+        <h6>Multi-Disciplinary Fine Artist</h6>
+        <p>Stepping into multiple mediums, always experimenting to elevate the work.</p>
+      </div>
+
+      <div class="text-block">
+        <h6>Greatness-Inspired</h6>
+        <p>Taken by nature and the people who have pushed me so far.</p>
+      </div>
+
+      <div class="text-block">
+        <h6>Storyteller</h6>
+        <p>Primarily motivated by the realm of myth and religion.</p>
+      </div>
+
+      <div class="text-block">
+        <h6>Helping all Sentient Beings</h6>
+        <p>Will you join me?</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIEW 4: ARTIST'S STATEMENT -->
+  <div id="view-statement" class="page-view" style="display: none;">
+    <main class="exp-container">
+      <div class="back-link-row">
+        <button type="button" class="btn-secondary" onclick="switchPage('home')">← Back to Home</button>
+      </div>
+
+      <div class="page-intro">
+        <h1>Artist's Statement</h1>
+      </div>
+
+      <section class="experience-section">
+        <p class="meta">Three-Part Art Series — Meditate, Bhavachakra & Journal</p>
+        <div class="statement-card">
+          <p>TYPE ARTIST STATEMENT HERE</p>
+        </div>
+      </section>
+    </main>
   </div>
 
   <!-- VIEW 2: EXPERIENCES -->
   <div id="view-experiences" class="page-view" style="display: none;">
     <main class="exp-container">
       <div class="page-intro">
-        <h1>Work &amp; Experience</h1>
+        <h1>Work & Experience</h1>
       </div>
 
       <section class="experience-section">
@@ -346,7 +766,7 @@
         <!-- Entry 2 -->
         <article class="experience-card">
           <h6>Kitchen Aid</h6>
-          <p class="meta">From High School to College -&gt; Panera Bread, 's, Social Catering! 2020-2023</p>
+          <p class="meta">From High School to College -> Panera Bread, 's, Social Catering! 2020-2023</p>
           <p class="subtitle">~ What I naturally fell into, my cleaning experiences</p>
           <p>Many different companies enjoyed having me as a dishwasher and cleaner (adjacently, a host and line cook). The food industry seems to throw people where they are needed, so I got to pick up a couple things. Working at different food establishments brought personal discipline and an attention to detail that I take with me into every situation.</p>
         </article>
@@ -381,7 +801,7 @@
     </main>
   </div>
 
- <!-- VIEW 3: PORTFOLIO -->
+  <!-- VIEW 3: PORTFOLIO -->
   <div id="view-portfolio" class="page-view" style="display: none;">
     <main class="exp-container">
       <div class="page-intro">
@@ -398,25 +818,29 @@
   
   <!-- Footer -->
   <footer>
-    <p>&copy; 2026 Spencer Sanford. All rights reserved.</p>
+    <p>© 2026 Spencer Sanford. All rights reserved.</p>
   </footer>
 
-  <!-- Page Switching Script -->
- <!-- Page Switching Script -->
+  <!-- Page Switching & Modal Scripts -->
   <script>
     function switchPage(targetPage) {
       var homeView = document.getElementById('view-home');
       var expView = document.getElementById('view-experiences');
       var portView = document.getElementById('view-portfolio');
+      var statementView = document.getElementById('view-statement');
       
       var homeBtn = document.getElementById('nav-home');
       var expBtn = document.getElementById('nav-exp');
       var portBtn = document.getElementById('nav-port');
 
+      // Close modal if open when navigating
+      closeWatercolorModal();
+
       // Hide all pages first
       homeView.style.display = 'none';
       expView.style.display = 'none';
       portView.style.display = 'none';
+      statementView.style.display = 'none';
 
       // Remove "active" bolding from all buttons
       homeBtn.classList.remove('active');
@@ -433,10 +857,28 @@
       } else if (targetPage === 'portfolio') {
         portView.style.display = 'block';
         portBtn.classList.add('active');
+      } else if (targetPage === 'statement') {
+        statementView.style.display = 'block';
       }
 
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
+
+    function openWatercolorModal() {
+      var modal = document.getElementById('watercolor-modal');
+      modal.classList.add('open');
+    }
+
+    function closeWatercolorModal() {
+      var modal = document.getElementById('watercolor-modal');
+      modal.classList.remove('open');
+    }
+
+    document.addEventListener('keydown', function(event) {
+      if (event.key === 'Escape') {
+        closeWatercolorModal();
+      }
+    });
   </script>
 
 </body>
