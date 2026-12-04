@@ -602,30 +602,6 @@
       max-width: 800px;
     }
 
-    .portfolio-section {
-      max-width: 100%;
-    }
-
-    .portfolio-doc-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
-    }
-
-    .portfolio-doc-header h2 {
-      font-size: 1.2rem;
-      color: #111111;
-      margin-bottom: 2px;
-    }
-
-    .portfolio-doc-header p {
-      font-size: 0.88rem;
-      color: #555555;
-    }
-
     .experience-card, .reflection-card {
       margin-bottom: 20px;
       padding: 12px;
@@ -671,12 +647,92 @@
       margin-bottom: 12px;
     }
 
-    .pdf-wrapper {
-      width: 100%;
+    /* Portfolio PDF & GitHub Showcase */
+    .portfolio-pdf-card {
       background-color: #fafafa;
       border: 1px solid #cccccc;
-      padding: 8px;
-      box-sizing: border-box;
+      padding: 20px;
+      margin-bottom: 28px;
+    }
+
+    .portfolio-pdf-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .portfolio-pdf-top h2 {
+      font-size: 1.2rem;
+      color: #111111;
+      margin-bottom: 2px;
+    }
+
+    .portfolio-pdf-top p {
+      font-size: 0.86rem;
+      color: #555555;
+    }
+
+    .pdf-frame-border {
+      border: 1px solid #dddddd;
+      background-color: #ffffff;
+    }
+
+    .pdf-mobile-note {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: #555555;
+    }
+
+    .pdf-mobile-note a {
+      color: #15803d;
+      font-weight: bold;
+      text-decoration: underline;
+    }
+
+    .portfolio-project-card {
+      background-color: #fafafa;
+      border: 1px solid #cccccc;
+      border-left: 4px solid #1a1a1a;
+      padding: 28px;
+      margin-bottom: 24px;
+    }
+
+    .portfolio-project-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      padding-bottom: 18px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid #e0e0e0;
+    }
+
+    .portfolio-project-top h2 {
+      font-size: 1.25rem;
+      color: #111111;
+      margin-bottom: 6px;
+    }
+
+    .repo-url-link {
+      font-size: 0.88rem;
+      font-weight: bold;
+      color: #15803d;
+      text-decoration: underline;
+      word-break: break-all;
+    }
+
+    .repo-url-link:hover {
+      color: #111111;
+    }
+
+    .portfolio-project-body p {
+      font-size: 0.96rem;
+      color: #333333;
+      line-height: 1.75;
     }
 
     /* Footer */
@@ -697,7 +753,9 @@
       }
 
       .feature-card,
-      .coming-soon-bar {
+      .coming-soon-bar,
+      .portfolio-pdf-top,
+      .portfolio-project-top {
         flex-direction: column;
         align-items: flex-start;
       }
@@ -969,22 +1027,43 @@
       <div class="page-intro">
         <h1>Portfolio</h1>
       </div>
-      
-      <section class="portfolio-section">
-        <div class="portfolio-doc-header">
-          <div>
-            <h2>Project Document</h2>
-            <p>Full PDF document hosted directly in this repository.</p>
-          </div>
-          <a href="portfolio.pdf" target="_blank" rel="noopener noreferrer" class="btn-primary">Open Full-Screen PDF ↗</a>
-        </div>
 
-        <div class="pdf-wrapper">
-          <iframe src="sanford-auto-detail.pdf#view=FitH" title="Sanford Auto Detail PDF" width="100%" height="700" style="border: none; display: block;"></iframe>
-          <p style="margin: 12px 4px 4px; font-size: 0.85rem; color: #555555;">
-            Viewing on a phone or don't see the preview? <a href="sanford-auto-detail.pdf" target="_blank" rel="noopener noreferrer" style="color: #15803d; font-weight: bold; text-decoration: underline;">Open or download Sanford Auto Detail.pdf directly</a>.
+      <section class="experience-section">
+        <!-- 1. Project Document PDF (First Priority) -->
+        <article class="portfolio-pdf-card">
+          <div class="portfolio-pdf-top">
+            <div>
+              <p class="section-eyebrow">Project Documentation</p>
+              <h2>Portfolio Project Document (PDF)</h2>
+              <p>Read the full project story and documentation below or open it in a new tab.</p>
+            </div>
+            <a href="portfolio.pdf" target="_blank" rel="noopener noreferrer" class="btn-primary">Open Full-Screen PDF ↗</a>
+          </div>
+
+          <div class="pdf-frame-border">
+            <iframe src="portfolio.pdf#view=FitH" title="Portfolio Project Document PDF" width="100%" height="700" style="border: none; display: block;"></iframe>
+          </div>
+
+          <p class="pdf-mobile-note">
+            Viewing on a phone or don't see the preview? <a href="portfolio.pdf" target="_blank" rel="noopener noreferrer">Open or download portfolio.pdf directly</a>.
           </p>
-        </div>
+        </article>
+
+        <!-- 2. AI Maker Challenge GitHub Repository Showcase -->
+        <article class="portfolio-project-card">
+          <div class="portfolio-project-top">
+            <div>
+              <p class="section-eyebrow">GitHub Repository • AWS & Kiro</p>
+              <h2>AI Maker Challenge Artifact</h2>
+              <a href="https://github.com/SpencerS2027/Snippet_AIMakerChallenge_Sp26" target="_blank" rel="noopener noreferrer" class="repo-url-link">https://github.com/SpencerS2027/Snippet_AIMakerChallenge_Sp26</a>
+            </div>
+            <a href="https://github.com/SpencerS2027/Snippet_AIMakerChallenge_Sp26" target="_blank" rel="noopener noreferrer" class="btn-primary">View Repository on GitHub ↗</a>
+          </div>
+
+          <div class="portfolio-project-body">
+            <p>Here is an artifact of what I did during the AI Maker Challenge. I went into detail as to the story of the event in my project document, but my github repo gives a taste of what went on behind the scenes. While it is not a functioning project - they gave us special access to AWS only for the event - it can be a good resource for people interested in Amazon or wanting to know a little more about the free development resource Kiro!</p>
+          </div>
+        </article>
       </section>
     </main>
   </div>
