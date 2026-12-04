@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Spencer Sanford — Portfolio &amp; Creative Work</title>
+  <title>Spencer Sanford — Portfolio & Creative Work</title>
   <style>
     /* Reset & Base */
     *, *::before, *::after {
@@ -177,6 +177,16 @@
       border-color: #111111;
     }
 
+    /* Zoomable Artwork Images */
+    .zoomable-img {
+      cursor: zoom-in;
+      transition: opacity 0.15s;
+    }
+
+    .zoomable-img:hover {
+      opacity: 0.9;
+    }
+
     /* Section 1: Featured Watercolor Duo */
     .duo-grid {
       display: grid;
@@ -188,14 +198,12 @@
       border: 1px solid #cccccc;
       background-color: #fafafa;
       padding: 8px;
-      cursor: pointer;
       transition: border-color 0.15s, box-shadow 0.15s;
     }
 
-    .duo-card:hover, .duo-card:focus {
+    .duo-card:hover {
       border-color: #1a1a1a;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-      outline: none;
     }
 
     .duo-card img {
@@ -210,9 +218,16 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 10px 4px 4px;
+      padding: 10px 6px 6px;
       font-size: 0.85rem;
       color: #333333;
+      cursor: pointer;
+      border-radius: 3px;
+    }
+
+    .duo-caption:hover, .duo-caption:focus {
+      background-color: #efefef;
+      outline: none;
     }
 
     .duo-caption span.action-hint {
@@ -234,6 +249,12 @@
       padding: 8px;
       display: flex;
       flex-direction: column;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .series-card:hover {
+      border-color: #1a1a1a;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
     }
 
     .series-card img {
@@ -471,6 +492,73 @@
       line-height: 1.65;
     }
 
+    /* High-Definition Image Lightbox */
+    .lightbox-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(10, 10, 12, 0.92);
+      z-index: 300;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      cursor: zoom-out;
+    }
+
+    .lightbox-backdrop.open {
+      display: flex;
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 18px;
+      right: 24px;
+      background-color: #1a1a1a;
+      color: #ffffff;
+      border: 1px solid #555555;
+      border-radius: 4px;
+      font-size: 1.4rem;
+      line-height: 1;
+      padding: 6px 12px;
+      cursor: pointer;
+      z-index: 310;
+    }
+
+    .lightbox-close:hover {
+      background-color: #333333;
+      border-color: #ffffff;
+    }
+
+    .lightbox-image {
+      max-width: 92vw;
+      max-height: 80vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border: 2px solid #333333;
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.65);
+      background-color: #111111;
+      cursor: zoom-out;
+    }
+
+    .lightbox-caption {
+      margin-top: 14px;
+      text-align: center;
+      color: #f4f4f5;
+    }
+
+    .lightbox-caption strong {
+      display: block;
+      font-size: 1rem;
+      margin-bottom: 2px;
+    }
+
+    .lightbox-caption span {
+      font-size: 0.82rem;
+      color: #a1a1aa;
+    }
+
     /* Artist's Statement View Styles */
     .statement-card {
       background-color: #fafafa;
@@ -512,6 +600,30 @@
       line-height: 1.5;
       color: #333333;
       max-width: 800px;
+    }
+
+    .portfolio-section {
+      max-width: 100%;
+    }
+
+    .portfolio-doc-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .portfolio-doc-header h2 {
+      font-size: 1.2rem;
+      color: #111111;
+      margin-bottom: 2px;
+    }
+
+    .portfolio-doc-header p {
+      font-size: 0.88rem;
+      color: #555555;
     }
 
     .experience-card, .reflection-card {
@@ -559,9 +671,8 @@
       margin-bottom: 12px;
     }
 
-    .video-wrapper {
+    .pdf-wrapper {
       width: 100%;
-      max-width: 800px;
       background-color: #fafafa;
       border: 1px solid #cccccc;
       padding: 8px;
@@ -613,35 +724,35 @@
     <section class="hero-banner">
       <div class="hero-inner">
         <h1>Spencer Sanford</h1>
-        <p>Information Technology Student, Unity 3D Game Developer &amp; Multi-Disciplinary Visual Artist bridging technical systems with visual storytelling.</p>
+        <p>Information Technology Student, Unity 3D Game Developer & Multi-Disciplinary Visual Artist bridging technical systems with visual storytelling.</p>
       </div>
     </section>
 
     <div class="home-main">
-      <!-- 1. Featured Watercolor Paintings (Click to open philosophy window) -->
+      <!-- 1. Featured Watercolor Paintings -->
       <section class="home-section" aria-labelledby="featured-works-heading">
         <div class="section-header">
           <div>
             <p class="section-eyebrow">Featured Works</p>
             <h2 id="featured-works-heading">Selected Watercolor Paintings</h2>
           </div>
-          <p class="section-hint">Click either painting to read the creative philosophy behind these works.</p>
+          <p class="section-hint">Click a painting to inspect in HD, or click <strong>Read Notes</strong> for creative philosophy.</p>
         </div>
 
         <div class="duo-grid">
-          <div class="duo-card" role="button" tabindex="0" onclick="openWatercolorModal()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openWatercolorModal();}">
-            <img src="tree.png" data-basename="tree" alt="Tree Painting Artwork" />
-            <div class="duo-caption">
+          <div class="duo-card">
+            <img src="tree.png" data-basename="tree" data-title="Study I — Tree Painting" data-subtitle="Featured Watercolor Work (Click anywhere to close HD view)" alt="Tree Painting Artwork" class="zoomable-img" onclick="openLightbox(this)" />
+            <div class="duo-caption" role="button" tabindex="0" onclick="openWatercolorModal()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openWatercolorModal();}">
               <span><strong>Study I</strong> — Tree Painting</span>
-              <span class="action-hint">Read Notes &rarr;</span>
+              <span class="action-hint">Read Notes →</span>
             </div>
           </div>
 
-          <div class="duo-card" role="button" tabindex="0" onclick="openWatercolorModal()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openWatercolorModal();}">
-            <img src="watercolors.png" data-basename="watercolors" alt="Watercolors Artwork" />
-            <div class="duo-caption">
+          <div class="duo-card">
+            <img src="watercolors.png" data-basename="watercolors" data-title="Study II — Watercolor Composition" data-subtitle="Featured Watercolor Work (Click anywhere to close HD view)" alt="Watercolors Artwork" class="zoomable-img" onclick="openLightbox(this)" />
+            <div class="duo-caption" role="button" tabindex="0" onclick="openWatercolorModal()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openWatercolorModal();}">
               <span><strong>Study II</strong> — Watercolor Composition</span>
-              <span class="action-hint">Read Notes &rarr;</span>
+              <span class="action-hint">Read Notes →</span>
             </div>
           </div>
         </div>
@@ -651,15 +762,15 @@
       <section class="home-section" aria-labelledby="series-heading">
         <div class="section-header">
           <div>
-            <p class="section-eyebrow">Visual Series</p>
+            <p class="section-eyebrow">Visual Series • Click any piece for HD view</p>
             <h2 id="series-heading">Three-Part Art Series</h2>
           </div>
-          <button type="button" class="btn-secondary" onclick="switchPage('statement')">Read Artist's Statement &rarr;</button>
+          <button type="button" class="btn-secondary" onclick="switchPage('statement')">Read Artist's Statement →</button>
         </div>
 
         <div class="series-grid">
           <article class="series-card">
-            <img src="meditate.jpeg" data-basename="meditate" alt="Part I: Meditate" />
+            <img src="meditate.jpeg" data-basename="meditate" data-title="Part I — Meditate" data-subtitle="Three-Part Art Series (Click anywhere to close HD view)" alt="Part I: Meditate" class="zoomable-img" onclick="openLightbox(this)" />
             <div class="series-card-body">
               <p class="series-part">Part I</p>
               <h3>Meditate</h3>
@@ -668,7 +779,7 @@
           </article>
 
           <article class="series-card">
-            <img src="bhavachakra.jpeg" data-basename="bhavachakra" alt="Part II: Bhavachakra" />
+            <img src="bhavachakra.jpeg" data-basename="bhavachakra" data-title="Part II — Bhavachakra" data-subtitle="Three-Part Art Series (Click anywhere to close HD view)" alt="Part II: Bhavachakra" class="zoomable-img" onclick="openLightbox(this)" />
             <div class="series-card-body">
               <p class="series-part">Part II</p>
               <h3>Bhavachakra</h3>
@@ -677,7 +788,7 @@
           </article>
 
           <article class="series-card">
-            <img src="journal.jpeg" data-basename="journal" alt="Part III: Journal" />
+            <img src="journal.jpeg" data-basename="journal" data-title="Part III — Journal" data-subtitle="Three-Part Art Series (Click anywhere to close HD view)" alt="Part III: Journal" class="zoomable-img" onclick="openLightbox(this)" />
             <div class="series-card-body">
               <p class="series-part">Part III</p>
               <h3>Journal</h3>
@@ -691,7 +802,7 @@
       <section class="home-section" aria-labelledby="unity-heading">
         <div class="section-header">
           <div>
-            <p class="section-eyebrow">Software &amp; Interactive Media</p>
+            <p class="section-eyebrow">Software & Interactive Media</p>
             <h2 id="unity-heading">Game Development</h2>
           </div>
         </div>
@@ -702,7 +813,7 @@
             <p>Explore the source code, scene architecture, and C# gameplay systems behind my 3D Unity development work on GitHub—combining technical problem-solving with interactive world-building.</p>
           </div>
           <div class="feature-card-action">
-            <a href="https://github.com/SpencerS2027/sss23b3Dgame" target="_blank" rel="noopener noreferrer" class="btn-primary">View on GitHub &#8599;</a>
+            <a href="https://github.com/SpencerS2027/sss23b3Dgame" target="_blank" rel="noopener noreferrer" class="btn-primary">View on GitHub ↗</a>
           </div>
         </div>
       </section>
@@ -719,8 +830,8 @@
           </div>
 
           <div class="coming-soon-content">
-            <span class="status-pill">Next Project &bull; Official Twitch</span>
-            <h3 id="twitch-heading">Live Unity Dev &amp; Art Stream on Twitch</h3>
+            <span class="status-pill">Next Project • Official Twitch</span>
+            <h3 id="twitch-heading">Live Unity Dev & Art Stream on Twitch</h3>
             <p>This is my next professional project. Incoming is a place for audience to gather around the creation of work, hopefully building a platform for my art to disperse. The channel is currently in pre-launch setup—check back soon for the official stream link and schedule.</p>
           </div>
 
@@ -741,7 +852,7 @@
           <p class="section-eyebrow">Artist Reflections</p>
           <h2 id="modal-title">Creative Philosophy Behind the Works</h2>
         </div>
-        <button type="button" class="modal-close" aria-label="Close window" onclick="closeWatercolorModal()">&times;</button>
+        <button type="button" class="modal-close" aria-label="Close window" onclick="closeWatercolorModal()">×</button>
       </div>
 
       <p class="modal-lead">Explore the vibrance of my repertoire — a wellspring of a life lived intensely.</p>
@@ -768,11 +879,21 @@
     </div>
   </div>
 
+  <!-- HIGH-DEFINITION IMAGE LIGHTBOX -->
+  <div id="image-lightbox" class="lightbox-backdrop" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" onclick="closeLightbox()">
+    <button type="button" class="lightbox-close" aria-label="Close high-definition image view" onclick="closeLightbox()">×</button>
+    <img id="lightbox-img" class="lightbox-image" src="" alt="" />
+    <div class="lightbox-caption">
+      <strong id="lightbox-title"></strong>
+      <span id="lightbox-subtitle">Click anywhere or press Esc to close</span>
+    </div>
+  </div>
+
   <!-- VIEW 4: ARTIST'S STATEMENT -->
   <div id="view-statement" class="page-view" style="display: none;">
     <main class="exp-container">
       <div class="back-link-row">
-        <button type="button" class="btn-secondary" onclick="switchPage('home')">&larr; Back to Home</button>
+        <button type="button" class="btn-secondary" onclick="switchPage('home')">← Back to Home</button>
       </div>
 
       <div class="page-intro">
@@ -780,9 +901,9 @@
       </div>
 
       <section class="experience-section">
-        <p class="meta">Three-Part Art Series — Meditate, Bhavachakra &amp; Journal</p>
+        <p class="meta">Three-Part Art Series — Meditate, Bhavachakra & Journal</p>
         <div class="statement-card">
-          <p>My project explores the ancient tradition of Buddhism, showcasing the good and evil ideals, as well as a reality check of what I have at home. The pieces draw inspiration from my life, and how I've come to know Buddhism through a mentor. He is the image of the ideal mediatator in the first piece, and teaches several elements that are in the second piece on evil. I've also been practicing spirituality before college, and have garnered some incense, journals, and sage that show the gritty truth of what a person's true practice may look like in the third. All together, they cover my interest in Buddhism as I takon on vows and mature in my life journey.</p>
+          <p>My project explores the ancient tradition of Buddhism, showcasing the good and evil ideals, as well as a reality check of what I have at home. The pieces draw inspiration from my life, and how I've come to know Buddhism through a mentor. He is the image of the ideal meditator in the first piece, and teaches several elements that are in the second piece on evil. I've also been practicing spirituality before college, and have garnered some incense, journals, and sage that show the gritty truth of what a person's true practice may look like in the third. All together, they cover my interest in Buddhism as I take on vows and mature in my life journey.</p>
         </div>
       </section>
     </main>
@@ -792,7 +913,7 @@
   <div id="view-experiences" class="page-view" style="display: none;">
     <main class="exp-container">
       <div class="page-intro">
-        <h1>Work &amp; Experience</h1>
+        <h1>Work & Experience</h1>
       </div>
 
       <section class="experience-section">
@@ -807,7 +928,7 @@
         <!-- Entry 2 -->
         <article class="experience-card">
           <h6>Kitchen Aid</h6>
-          <p class="meta">From High School to College -&gt; Panera Bread, 's, Social Catering! 2020-2023</p>
+          <p class="meta">From High School to College -> Panera Bread, 's, Social Catering! 2020-2023</p>
           <p class="subtitle">~ What I naturally fell into, my cleaning experiences</p>
           <p>Many different companies enjoyed having me as a dishwasher and cleaner (adjacently, a host and line cook). The food industry seems to throw people where they are needed, so I got to pick up a couple things. Working at different food establishments brought personal discipline and an attention to detail that I take with me into every situation.</p>
         </article>
@@ -849,9 +970,20 @@
         <h1>Portfolio</h1>
       </div>
       
-      <section class="experience-section">
-        <div class="video-wrapper">
-            <iframe class="scribd_iframe_embed" title="Sanford Auto Detail.pdf" src="https://www.scribd.com/embeds/1091666303/content?start_page=1&view_mode=scroll&access_key=key-pjkpjWwW12Uq7kc9nEv3" tabindex="0" data-auto-height="true" data-aspect-ratio="0.7729220222793488" scrolling="no" width="100%" height="600" frameborder="0" ></iframe> <p style="margin: 12px auto 6px auto; font-family: Helvetica,Arial,Sans-serif; font-size: 14px; line-height: normal; display: block;"> <a title="View Sanford Auto Detail.pdf on Scribd" href="https://www.scribd.com/document/1091666303/Sanford-Auto-Detail-pdf#from_embed" style="color: #098642; text-decoration: underline;"> Sanford Auto Detail.pdf </a> by <a title="View 968vthvmcj's profile on Scribd" href="https://www.scribd.com/user/1038672477/968vthvmcj#from_embed" style="color: #098642; text-decoration: underline;" > 968vthvmcj </a> </p>
+      <section class="portfolio-section">
+        <div class="portfolio-doc-header">
+          <div>
+            <h2>Project Document</h2>
+            <p>Full PDF document hosted directly in this repository.</p>
+          </div>
+          <a href="portfolio.pdf" target="_blank" rel="noopener noreferrer" class="btn-primary">Open Full-Screen PDF ↗</a>
+        </div>
+
+        <div class="pdf-wrapper">
+          <iframe src="sanford-auto-detail.pdf#view=FitH" title="Sanford Auto Detail PDF" width="100%" height="700" style="border: none; display: block;"></iframe>
+          <p style="margin: 12px 4px 4px; font-size: 0.85rem; color: #555555;">
+            Viewing on a phone or don't see the preview? <a href="sanford-auto-detail.pdf" target="_blank" rel="noopener noreferrer" style="color: #15803d; font-weight: bold; text-decoration: underline;">Open or download Sanford Auto Detail.pdf directly</a>.
+          </p>
         </div>
       </section>
     </main>
@@ -859,10 +991,10 @@
   
   <!-- Footer -->
   <footer>
-    <p>&copy; 2026 Spencer Sanford. All rights reserved.</p>
+    <p>© 2026 Spencer Sanford. All rights reserved.</p>
   </footer>
 
-  <!-- Page Switching, Modal & Image Fallback Scripts -->
+  <!-- Page Switching, Modals & Image Fallback Scripts -->
   <script>
     function switchPage(targetPage) {
       var homeView = document.getElementById('view-home');
@@ -875,6 +1007,7 @@
       var portBtn = document.getElementById('nav-port');
 
       closeWatercolorModal();
+      closeLightbox();
 
       homeView.style.display = 'none';
       expView.style.display = 'none';
@@ -911,9 +1044,29 @@
       modal.classList.remove('open');
     }
 
+    function openLightbox(imgElement) {
+      var lightbox = document.getElementById('image-lightbox');
+      var lightboxImg = document.getElementById('lightbox-img');
+      var lightboxTitle = document.getElementById('lightbox-title');
+      var lightboxSubtitle = document.getElementById('lightbox-subtitle');
+
+      lightboxImg.src = imgElement.currentSrc || imgElement.src;
+      lightboxImg.alt = imgElement.alt || '';
+      lightboxTitle.textContent = imgElement.getAttribute('data-title') || '';
+      lightboxSubtitle.textContent = imgElement.getAttribute('data-subtitle') || 'Click anywhere or press Esc to close';
+
+      lightbox.classList.add('open');
+    }
+
+    function closeLightbox() {
+      var lightbox = document.getElementById('image-lightbox');
+      lightbox.classList.remove('open');
+    }
+
     document.addEventListener('keydown', function(event) {
       if (event.key === 'Escape') {
         closeWatercolorModal();
+        closeLightbox();
       }
     });
 
